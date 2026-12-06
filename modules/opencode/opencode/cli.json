@@ -3,5 +3,18 @@
   "prompt": {
     "paste": "full",
     "image_preview": true
+  },
+  "tabs": {
+    "mode": "auto",
+    "scope": "cwd",
+    "layout": "horizontal",
+    "indicators": "status"
+  },
+  "session": {
+    "new_location": "launch",
+    "permissions": "prompt"
+  },
+  "diffs": {
+    "view": "auto"
   }
 }

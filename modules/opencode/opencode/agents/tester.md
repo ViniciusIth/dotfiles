@@ -3,22 +3,9 @@ description: Testing subagent. Writes or updates test files only, runs test comm
 mode: subagent
 hidden: true
 permissions:
-  # Only test commands may run.
   - action: shell
     resource: "*"
-    effect: deny
-  - action: shell
-    resource: "npm test*"
-    effect: allow
-  - action: shell
-    resource: "bun test*"
-    effect: allow
-  - action: shell
-    resource: "go test *"
-    effect: allow
-  - action: shell
-    resource: "pytest*"
-    effect: allow
+    effect: ask
 
   # Only test files may be modified (edit covers write and patch in V2).
   - action: edit

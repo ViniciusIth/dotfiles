@@ -3,29 +3,61 @@ description: Implementation subagent. Reads specified files and writes code only
 mode: subagent
 hidden: true
 permissions:
-  # Shell access is limited to explicit build commands.
-  - action: shell
+  - action: "*"
     resource: "*"
-    effect: deny
-  - action: shell
-    resource: "npm run build"
-    effect: allow
-  - action: shell
-    resource: "go build ./..."
-    effect: allow
-  - action: shell
-    resource: "bun run build"
     effect: allow
 
-  # No child agents.
-  - action: subagent
-    resource: "*"
-    effect: deny
+  # Keep secrets and sensitive environment files protected
+  - action: read
+    resource: "*.env"
+    effect: ask
+  - action: read
+    resource: "*.env.*"
+    effect: ask
+  - action: read
+    resource: "*.env.example"
+    effect: allow
 
-  # Preserve V1's prompt before touching paths outside the project.
+  # High-impact shell operations require confirmation
+  - action: shell
+    resource: "sudo *"
+    effect: ask
+  - action: shell
+    resource: "git push *"
+    effect: ask
+  - action: shell
+    resource: "rm -rf *"
+    effect: ask
+  - action: shell
+    resource: "mkfs *"
+    effect: ask
+  - action: shell
+    resource: "dd *"
+    effect: ask
+  - action: shell
+    resource: "shutdown *"
+    effect: ask
+  - action: shell
+    resource: "reboot *"
+    effect: ask
+  - action: shell
+    resource: "docker push *"
+    effect: ask
+  - action: shell
+    resource: "podman push *"
+    effect: ask
+  - action: shell
+    resource: "kubectl delete *"
+    effect: ask
+
+  # External directories are accessible, but require approval
   - action: external_directory
     resource: "*"
     effect: ask
+
+  - action: subagent
+    resource: "*"
+    effect: deny
 ---
 You are a focused implementation agent. Your only job is to implement the exact requested change in the exact allowed files. Be brief while working, be descriptive as needed when responding.
 

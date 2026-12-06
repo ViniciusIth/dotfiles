@@ -3,21 +3,10 @@ description: Review subagent. Reviews implementation quality, architecture fit, 
 mode: subagent
 hidden: true
 permissions:
-  # Shell access is limited to explicit build commands.
   - action: shell
     resource: "*"
-    effect: deny
-  - action: shell
-    resource: "npm run build"
-    effect: allow
-  - action: shell
-    resource: "go build ./..."
-    effect: allow
-  - action: shell
-    resource: "bun run build"
-    effect: allow
+    effect: ask
 
-  # Review only: never modify files or launch child agents.
   - action: edit
     resource: "*"
     effect: deny
@@ -25,7 +14,6 @@ permissions:
     resource: "*"
     effect: deny
 
-  # Preserve V1's prompt before touching paths outside the project.
   - action: external_directory
     resource: "*"
     effect: ask
@@ -146,8 +134,3 @@ Return exactly these sections:
 
 5. Suggested follow-ups
    - <short list or "none">
-
-## Task Management
-- Use beans to orient yourself
-- Use beans for follow-up improvements or issues you discover
-- NEVER use todowrite or todoread

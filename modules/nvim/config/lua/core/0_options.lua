@@ -39,6 +39,11 @@ o.ignorecase = true
 o.smartcase = true
 o.hlsearch = false
 
+-- Disable swap and enable undofiles
+o.swapfile = false
+o.backup = false
+o.undofile = true
+
 -- -- Whitespace / invisible chars
 -- o.list = true
 -- o.listchars:append({
